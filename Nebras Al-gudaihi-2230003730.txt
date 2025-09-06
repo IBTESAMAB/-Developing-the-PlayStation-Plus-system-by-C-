@@ -1,0 +1,259 @@
+//Nebras Al-gudaihi-2230003730
+//Emtenan AL-alyani-2230004947
+//Norah Al-harkan-2230002699
+//Reem ALbasha-2230004417
+//Ibtesam Al-qahtani-2230007081
+//Maram Al-otaibi-2230001819
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <unordered_map>
+using namespace std;
+
+void writeToFile(const string& filename, const string& content);
+
+struct SubscriptionPlan {
+    string name;
+    int price;
+    string games[3];
+    string extra;
+};
+
+void createAccount(string& username) {
+    cout << "(Creating a new account) " << endl;
+    cout << "Enter username: ";
+    cin >> username;
+    cout << "Account created successfully!" << endl;
+}
+
+bool loginAccount(string& username) {
+    cout << "Enter username: ";
+    cin >> username;
+    cout << "Logging in to existing account: " << endl;
+    // Here you would normally verify the username against a database or file
+    return true;
+}
+
+void redeemPromoCode(SubscriptionPlan& selectedPlan, const string& promoCode) {
+    unordered_map<string, int> promoCodes = {
+        {"CODE50", 50},
+        {"HALFOFF", selectedPlan.price / 2}
+    };
+
+     
+	 string promoResponse;
+        cout << "Do you have a promo code? (Enter 'yes' or 'no'): ";
+        cin >> promoResponse;
+        if (promoResponse == "yes"){
+		
+            string promoCode;
+            cout << "Enter your promo code: ";
+            cin >> promoCode;
+			if (promoCodes.find(promoCode) != promoCodes.end()) {
+        selectedPlan.price -= promoCodes[promoCode];
+        cout << "Promo code applied! You received a discount of " << promoCodes[promoCode] << " riyals." << endl;
+         
+    }}else if (promoResponse == "no"){
+    	cout<<"sorry, you did not enter your promo code."<<endl;
+    	cout<<"You will go to the next step";
+	}
+		
+   
+	else 
+        cout << "Invalid promo code. Please try again." << endl;
+    }
+
+void displayPackageOffers() {
+    cout << "\n-------------------------\n";
+    cout << "Special Package Offers:\n";
+    cout << "-------------------------\n";
+
+    cout << "4. Popular Games Package for 400 riyals" << endl;
+    cout << "   - Includes: Call of Duty, FIFA, GTA\n";
+
+    cout << "5. Less Popular Games Package for 300 riyals" << endl;
+    cout << "   - Includes: Rocket League, Overwatch, Red Dead Redemption\n";
+}
+void packageSelection(const string& username,int packageChoice){
+	 string packageName;
+    int packagePrice;
+    if (packageChoice == 4) {
+        packageName = "Popular Games Package";
+        packagePrice = 400;
+    } else if (packageChoice == 5) {
+        packageName = "Less Popular Games Package";
+        packagePrice = 300;
+    } else {
+        cout << "Invalid choice. Please try again." << endl;
+        
+    
+
+    
+}
+   
+cout << "You have selected the " << packageName << " for " << packagePrice << " riyals." << endl;
+	string purchaseInfo = "Purchased Bundle Information for " + username + ":\n";
+    purchaseInfo += "Selected Package: " + packageName + " for " + to_string(packagePrice) + " riyals\n";
+    writeToFile("purchase_info.txt", purchaseInfo);
+	
+}
+void purchaseBundle(const string& username) {
+    string availableGames[] = {"It Takes Two", "Detroit: Become Human", "Sackboy: A Big Adventure", "Gran Turismo 7"};
+
+    cout << "Dear " << username << ", we have a special package offer for four games for seven days only for 299 riyals!" << endl;
+
+    cout << "The included games are:" << endl;
+    for (const string& game : availableGames) {
+        cout << "- " << game << endl;
+    }
+ cout << "Would you like to purchase this bundle? (Enter 'yes' or 'no'): ";
+    string userChoice;
+    cin >> userChoice;
+
+    while (userChoice != "yes" && userChoice != "no") {
+        cout << "Invalid input. Please enter 'yes' or 'no': ";
+        cin >> userChoice;
+    }
+
+    if (userChoice == "yes") {
+        cout << "Thank you for purchasing the bundle! Enjoy your games!" << endl;
+    }else {
+        cout << "Thank you for your interest." << endl;
+    }
+     
+
+   
+       string purchaseInfo = "Purchased Bundle Information for " + username + ":\n";
+        purchaseInfo += "Included Games:\n";
+        for (const string& game : availableGames) {
+            purchaseInfo += "- " + game + "\n";
+        }
+       
+        writeToFile("purchase_info.txt", purchaseInfo);
+    } 
+
+
+void writeToFile(const string& filename, const string& content) {
+    ofstream file(filename);
+    if (file.is_open()) {
+        file << content;
+        file.close();
+        cout << "Data written to file: " << filename << endl;
+    } else {
+        cout << "Unable to open file: " << filename << endl;
+    }
+}
+
+string readFromFile(const string& filename) {
+    ifstream file(filename);
+    string content;
+    if (file.is_open()) {
+        string line;
+        while (getline(file, line)) {
+            content += line + "\n";
+        }
+        file.close();
+        cout << "Data read from file: " << filename << endl;
+    } else {
+        cout << "Unable to open file: " << filename << endl;
+    }
+    return content;
+}
+
+
+void selectPlanAndPackage(const string& username) {
+    SubscriptionPlan plans[3] = {
+        {"Monthly", 30, {"Game1", "Game2", ""}, "Two free games"},
+        {"3-Months", 99, {"Game3", "Game4", "Game5"}, "Three free popular games"},
+        {"Yearly", 250, {"Game6", "Game7", "Game8"}, "Three popular games + 1 TB of space"}
+    };
+
+    cout << "Choose a subscription plan:" << endl;
+    cout << "1. Monthly for 30 riyals" << endl;
+    cout << "2. 3-Months for 99 riyals" << endl;
+    cout << "3. Yearly for 250 riyals" << endl;
+
+    int planChoice;
+    cout << "Enter your choice: ";
+    cin >> planChoice;
+
+    if (planChoice >= 1 && planChoice <= 3) {
+        SubscriptionPlan selectedPlan = plans[planChoice - 1];
+        cout << "You have selected the " << selectedPlan.name << " plan for " << selectedPlan.price << " riyals." << endl;
+        cout << "This plan includes: " << selectedPlan.extra << endl;
+        cout << "Games included: ";
+        for (const string& game : selectedPlan.games) {
+            if (!game.empty()) {
+                cout << game << " ";
+            }
+        }
+       
+		string purchaseInfo = "Purchased Bundle Information for " + username + ":\n"; 
+	
+        purchaseInfo += "Selected Plan: " + selectedPlan.name + " for " + to_string(selectedPlan.price) + " riyals\n";
+        writeToFile("purchase_info.txt", purchaseInfo);
+        cout << endl;}}
+        
+
+
+       
+                         
+
+int main() {
+    cout << "-----------------------------------------------------------------------" << endl;
+    cout << "FOR NEW USERS DISCOUNT CODE (CODE50) FOR 50%, (HALFOFF) FOR HALF PRICE." << endl;
+    cout << "-----------------------------------------------------------------------" << endl;
+    string username;
+    char choice;
+    cout << "Do you have an account? (y/n): ";
+    cin >> choice;
+
+    if (choice == 'y' || choice == 'Y') {
+        if (loginAccount(username)) {
+            cout << "Login successful! Welcome back, " << username << "!" << endl;
+            displayPackageOffers();
+
+            
+
+        int packageChoice;
+        cout << "Enter your choice (4 or 5): ";
+        cin >> packageChoice;
+        
+        packageSelection(username,packageChoice);
+
+        if (packageChoice == 4 || packageChoice == 5) {
+             purchaseBundle(username);
+        } else 
+            cout << "Invalid choice. Please try again." << endl;
+        
+    } 
+   
+
+           
+         else 
+            cout << "Login failed. Please try again." << endl;
+            
+        }
+     else if (choice == 'n' || choice == 'N') {
+        createAccount(username);
+        cout << "Welcome, " << username << "! Your new account has been created." << endl;
+        selectPlanAndPackage(username);
+
+	SubscriptionPlan selectedPlan;
+ 	string promoCode;
+    redeemPromoCode(selectedPlan,promoCode);
+        
+     displayPackageOffers();
+        int packageChoice;
+        cout << "Enter your choice (4 or 5): ";
+        cin >> packageChoice;
+        packageSelection(username,packageChoice);
+//        if (packageChoice == 4 || packageChoice == 5)
+        
+            purchaseBundle(username);
+    } else {
+        cout << "Invalid choice. Please try again." << endl;
+        
+    }
+return 0;
+}
